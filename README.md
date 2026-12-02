@@ -93,6 +93,10 @@ dbt docs generate --profiles-dir . && dbt docs serve --profiles-dir .   # lineag
 
 The SQL models run unchanged, since `datediff('day', …)` works in both warehouses.
 
+## Related project
+
+[retention-agent](https://github.com/ilaydayilmazz/retention-agent) is an LLM agent that answers retention questions about the same kind of session data in plain language, while a deterministic Python engine does the maths.
+
 ## Next steps
 
 - Make `fct_user_days` an **incremental** model
