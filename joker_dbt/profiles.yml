@@ -1,0 +1,20 @@
+joker_dbt:
+  target: dev
+  outputs:
+    # Local: runs without a Snowflake account
+    dev:
+      type: duckdb
+      path: "{{ env_var('JOKER_DB_PATH', '../data/joker.duckdb') }}"
+      schema: analytics
+
+    # Snowflake: `dbt build --target snowflake` veya DBT_TARGET=snowflake
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: TRANSFORMER
+      warehouse: COMPUTE_WH
+      database: JOKER
+      schema: ANALYTICS
+      threads: 4

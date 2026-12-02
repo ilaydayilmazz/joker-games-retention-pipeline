@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.tmp_dagster_home*/
+joker_dbt/target/
+joker_dbt/logs/
+joker_dbt/dbt_packages/
+data/*.duckdb
+data/*.duckdb.wal
+.env

@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_installs
+    columns:
+      - name: user_id
+        tests: [not_null]
+      - name: app_id
+        tests:
+          - accepted_values:
+              arguments:
+                values: [11, 12, 14, 16]
+
+  - name: stg_sessions
+    columns:
+      - name: user_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_installs')
+                field: user_id
+
+  - name: mart_retention
+    description: "D1/D3/D7 retention per app (denominator: D0-active users)"
+    columns:
+      - name: app_id
+        tests: [unique, not_null]
+      - name: d1_retention_pct
+        tests: [not_null]

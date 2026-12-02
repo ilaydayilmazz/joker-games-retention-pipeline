@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: installs
+        description: "One row per install (user_id, app_id, install_date)"
+      - name: sessions
+        description: "One row per session (user_id, app_id, session_date, session_length_sec)"
