@@ -21,6 +21,9 @@ os.environ.setdefault("JOKER_DB_PATH", DB_PATH)
 
 dbt_project = DbtProject(project_dir=ROOT / "joker_dbt", profiles_dir=ROOT / "joker_dbt")
 dbt_project.prepare_if_dev()
+# On a fresh clone (outside `dagster dev`) the dbt manifest does not exist yet: build it once.
+if not dbt_project.manifest_path.exists():
+    DbtCliResource(project_dir=dbt_project).cli(["--quiet", "parse"], target_path=dbt_project.target_path).wait()
 
 APP_IDS = [11, 12, 14, 16]
 INSTALL_DATE = pd.Timestamp("2025-03-01")
